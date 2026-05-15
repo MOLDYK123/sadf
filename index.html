@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MOLDY — 3D Tilt | Discord Activity | YouTube BG</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* YouTube ВИДЕО ФОН */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .video-background iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 100vh;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        
+        .overlay-dark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(3px);
+            z-index: -1;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            padding: 24px;
+            perspective: 800px;
+            cursor: auto;
+        }
+
+        /* ГЛАВНЫЙ БЛОК — ПОЛУПРОЗРАЧНЫЙ + НЕОН + 3D ЭФФЕКТ */
+        .main-container {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(15, 15, 25, 0.55);
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 32px 28px;
+            transition: box-shadow 0.1s ease;
+            box-shadow: 0 0 20px rgba(170, 110, 255, 0.25), inset 0 0 8px rgba(170, 110, 255, 0.08);
+            transform-style: preserve-3d;
+            will-change: transform;
+            cursor: pointer;
+            transform: perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0px);
+        }
+
+        .inner {
+            transform: translateZ(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* БРЕНД */
+        .brand {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #b080e0;
+            text-shadow: 0 0 8px rgba(170, 110, 255, 0.5);
+            text-align: center;
+        }
+
+        /* СЧЁТЧИК */
+        .counter {
+            font-size: 0.8rem;
+            color: #b090d0;
+            background: rgba(0,0,0,0.4);
+            padding: 6px 16px;
+            border-radius: 60px;
+            display: inline-block;
+            text-align: center;
+            width: fit-content;
+            margin: 0 auto;
+        }
+        .counter span {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d0b0ff;
+            margin-right: 4px;
+        }
+
+        /* БЛОК МУЗЫКИ */
+        .music-section {
+            width: 100%;
+        }
+
+        .track-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #c8a8f0;
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* КАСТОМНЫЙ АУДИО ПЛЕЕР */
+        .custom-audio {
+            width: 100%;
+        }
+        .custom-audio audio {
+            display: none;
+        }
+
+        .audio-controls {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 12px rgba(170, 110, 255, 0.2), inset 0 0 4px rgba(170, 110, 255, 0.05);
+            transition: all 0.2s;
+        }
+
+        .ctrl-btn {
+            background: rgba(170, 110, 255, 0.15);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #d0b0ff;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(170, 110, 255, 0.35);
+            color: #f0d0ff;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(170, 110, 255, 0.4);
+        }
+
+        .progress-container {
+            flex: 2;
+            min-width: 150px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(170, 110, 255, 0.25);
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #aa6eff, #d0b0ff);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 6px #aa6eff;
+        }
+
+        .time {
+            font-size: 0.7rem;
+            color: #b090d0;
+            font-family: monospace;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-icon {
+            color: #b090d0;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .volume-slider {
+            width: 70px;
+            height: 3px;
+            -webkit-appearance: none;
+            background: rgba(170, 110, 255, 0.3);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d0b0ff;
+            cursor: pointer;
+            box-shadow: 0 0 6px #aa6eff;
+        }
+
+        .status-msg {
+            font-size: 0.65rem;
+            color: #a088c0;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        /* ========== DISCORD БЛОК ========== */
+        .discord-section {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 40px;
+            padding: 20px 18px;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s;
+            box-shadow: 0 0 10px rgba(170, 110, 255, 0.15);
+        }
+
+        .discord-title {
+            font-size: 0.9rem;
+            color: #c8a8f0;
+            text-align: center;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .discord-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .discord-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(170, 110, 255, 0.6);
+            box-shadow: 0 0 12px rgba(170, 110, 255, 0.3);
+        }
+
+        .discord-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+            padding: 0 6px;
+            border-radius: 16px;
+            background: rgba(170, 110, 255, 0.1);
+        }
+
+        .discord-name:hover {
+            background: rgba(170, 110, 255, 0.25);
+            text-shadow: 0 0 6px rgba(170, 110, 255, 0.8);
+            transform: scale(1.02);
+        }
+
+        .discord-username {
+            font-size: 0.7rem;
+            color: #a088c0;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .status-online { color: #23a55a; border: 1px solid #23a55a55; }
+        .status-idle { color: #faa61a; border: 1px solid #faa61a55; }
+        .status-dnd { color: #ed4245; border: 1px solid #ed424555; }
+        .status-offline { color: #747f8d; border: 1px solid #747f8d55; }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-online { background: #23a55a; box-shadow: 0 0 6px #23a55a; animation: pulse 1.5s infinite; }
+        .dot-idle { background: #faa61a; }
+        .dot-dnd { background: #ed4245; }
+        .dot-offline { background: #747f8d; }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .discord-activity {
+            font-size: 0.7rem;
+            color: #b090d0;
+            margin-top: 8px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .game-icon {
+            font-size: 0.9rem;
+        }
+
+        .copy-feedback {
+            font-size: 0.6rem;
+            color: #a0d08c;
+            margin-top: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .copy-feedback.show {
+            opacity: 1;
+        }
+
+        /* ========== НЕОНОВАЯ КНОПКА В ПРАВОМ ВЕРХНЕМ УГЛУ ========== */
+        .floating-neon-btn {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 100;
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: box-shadow 0.1s ease;
+        }
+
+        .neon-btn {
+            display: inline-block;
+            background-color: rgba(156, 55, 238, 0.28);
+            backdrop-filter: blur(2px);
+            color: #e8d5ff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            text-transform: uppercase;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            border: 1.5px solid rgba(170, 90, 255, 0.65);
+            box-shadow: 0 0 8px rgba(150, 60, 255, 0.6), 0 0 16px rgba(130, 50, 230, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transition: all 0.25s ease-out;
+            text-shadow: 0 0 4px #9a3eff, 0 0 1px #c084fc;
+            white-space: nowrap;
+        }
+
+        .neon-btn:hover {
+            background-color: rgba(156, 55, 238, 0.45);
+            border-color: rgba(190, 110, 255, 0.9);
+            box-shadow: 0 0 14px rgba(170, 70, 255, 0.8), 0 0 28px rgba(138, 43, 226, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            color: #f3eaff;
+            transform: scale(1.02);
+            text-shadow: 0 0 6px #b45eff, 0 0 2px #dab0ff;
+        }
+
+        .neon-btn:active {
+            transform: scale(0.97);
+            background-color: rgba(156, 55, 238, 0.6);
+            box-shadow: 0 0 12px rgba(156, 55, 238, 0.9), 0 0 18px rgba(128, 0, 255, 0.7);
+            transition: 0.05s linear;
+        }
+
+        .neon-btn:focus-visible {
+            outline: 3px solid #cb9eff;
+            outline-offset: 5px;
+            border-radius: 60px;
+        }
+
+        @media (max-width: 550px) {
+            .floating-neon-btn {
+                top: 16px;
+                right: 16px;
+            }
+            .neon-btn {
+                font-size: 0.85rem;
+                padding: 0.5rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .neon-btn {
+                font-size: 0.75rem;
+                padding: 0.45rem 1rem;
+            }
+        }
+
+        /* декоративные пятна */
+        .ambient-glow {
+            position: fixed;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(128, 0, 255, 0.15), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            top: 30%;
+            left: 20%;
+            filter: blur(60px);
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(95, 45, 180, 0.12), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            bottom: 10%;
+            right: 5%;
+            filter: blur(70px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- YouTube ВИДЕО НА ЗАДНИЙ ФОН -->
+    <div class="video-background">
+        <iframe 
+            id="bgVideo"
+            src="https://www.youtube.com/embed/fwWlaLztzkQ?autoplay=1&mute=1&loop=1&playlist=fwWlaLztzkQ&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&playsinline=1"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <div class="overlay-dark"></div>
+
+    <!-- НЕОНОВАЯ КНОПКА СВЕРХУ СПРАВА -->
+    <div class="floating-neon-btn" id="floatingBtn">
+        <a href="2stranica.html" 
+           class="neon-btn" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           title="Откроется новая страница">
+            ⟡ перейти ⟡
+        </a>
+    </div>
+
+    <div class="main-container" id="tiltCard">
+        <div class="inner">
+            <div class="brand">MOLDY</div>
+            <div class="counter">👁️ <span id="viewCounter">0</span> visits</div>
+
+            <!-- МУЗЫКАЛЬНЫЙ ПЛЕЕР -->
+            <div class="music-section">
+                <div class="track-title">🎵 Макс Корж — Слово пацана 🎵</div>
+                <div class="custom-audio">
+                    <audio id="audioPlayer" preload="auto">
+                        <source src="Maks_Korzh_-_Slovo_pacana_48282035.mp3" type="audio/mpeg">
+                    </audio>
+
+                    <div class="audio-controls">
+                        <button class="ctrl-btn" id="playPauseBtn">▶</button>
+                        <button class="ctrl-btn" id="stopBtn">⏹</button>
+                        
+                        <div class="progress-container">
+                            <div class="progress-bar" id="progressBar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="time" id="timeDisplay">0:00 / 0:00</div>
+                        </div>
+
+                        <div class="volume-container">
+                            <span class="volume-icon" id="volumeIcon">🔊</span>
+                            <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.01" value="0.7">
+                        </div>
+                    </div>
+                </div>
+                <div class="status-msg" id="statusMsg">🎵 Нажми Play, чтобы включить песню</div>
+            </div>
+
+            <!-- DISCORD ПРОФИЛЬ -->
+            <div class="discord-section">
+                <div class="discord-title">
+                    <span>💜</span> DISCORD / MOLDY <span>🎧</span>
+                </div>
+                <div class="discord-profile" id="discordProfile">
+                    <img id="discordAvatar" class="discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="avatar">
+                    <div class="discord-name" id="discordName">Загрузка...</div>
+                    <div class="discord-username" id="discordUsername"></div>
+                    <div id="statusContainer"></div>
+                    <div id="discordActivity" class="discord-activity"></div>
+                    <div id="copyFeedback" class="copy-feedback"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Декоративные фоновые пятна -->
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-2"></div>
+
+    <script>
+        // ========== ТВОЙ DISCORD ID ==========
+        const DISCORD_USER_ID = "645660458602201134";
+        let currentGlobalName = "";
+        let currentUserTag = "";
+        
+        // ========== СЧЁТЧИК ПРОСМОТРОВ ==========
+        const VIEWS_KEY = 'moldy_tilt_discord';
+        const SESSION_FLAG = 'moldy_tilt_session';
+
+        function initCounter() {
+            let totalViews = localStorage.getItem(VIEWS_KEY);
+            if (totalViews === null) totalViews = 0;
+            else totalViews = parseInt(totalViews, 10);
+            
+            const sessionRecorded = sessionStorage.getItem(SESSION_FLAG);
+            if (!sessionRecorded) {
+                totalViews += 1;
+                localStorage.setItem(VIEWS_KEY, totalViews);
+                sessionStorage.setItem(SESSION_FLAG, 'true');
+            }
+            document.getElementById('viewCounter').innerText = totalViews;
+        }
+        initCounter();
+
+        // ========== ПОЛУЧЕНИЕ DISCORD СТАТУСА ==========
+        async function fetchDiscordProfile() {
+            try {
+                const response = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`);
+                const data = await response.json();
+                
+                if (data.success && data.data) {
+                    const user = data.data;
+                    const discordUser = user.discord_user;
+                    
+                    const avatarUrl = discordUser.avatar 
+                        ? `https://cdn.discordapp.com/avatars/${discordUser.id}/${discordUser.avatar}.png?size=128`
+                        : `https://cdn.discordapp.com/embed/avatars/0.png`;
+                    document.getElementById('discordAvatar').src = avatarUrl;
+                    
+                    currentGlobalName = discordUser.global_name || discordUser.username;
+                    currentUserTag = discordUser.username;
+                    document.getElementById('discordName').innerText = currentGlobalName;
+                    document.getElementById('discordUsername').innerText = `@${currentUserTag}`;
+                    
+                    const status = user.discord_status;
+                    let statusText = '', statusClass = '', dotClass = '';
+                    
+                    switch(status) {
+                        case 'online': statusText = 'В сети'; statusClass = 'status-online'; dotClass = 'dot-online'; break;
+                        case 'idle': statusText = 'Не активен'; statusClass = 'status-idle'; dotClass = 'dot-idle'; break;
+                        case 'dnd': statusText = 'Не беспокоить'; statusClass = 'status-dnd'; dotClass = 'dot-dnd'; break;
+                        default: statusText = 'Не в сети'; statusClass = 'status-offline'; dotClass = 'dot-offline';
+                    }
+                    
+                    document.getElementById('statusContainer').innerHTML = `
+                        <div class="status-badge ${statusClass}">
+                            <span class="status-dot ${dotClass}"></span>
+                            ${statusText}
+                        </div>
+                    `;
+                    
+                    let activityHtml = '';
+                    if (user.activities && user.activities.length > 0) {
+                        const game = user.activities.find(a => a.type === 0);
+                        const custom = user.activities.find(a => a.type === 4);
+                        
+                        if (custom && custom.state) {
+                            activityHtml = `<span class="game-icon">💬</span> "${custom.state}"`;
+                        } else if (game && game.name) {
+                            let icon = '🎮';
+                            let gameName = game.name;
+                            if (gameName === 'Counter-Strike 2') icon = '🎯';
+                            else if (gameName === 'VALORANT') icon = '🔫';
+                            else if (gameName === 'Dota 2') icon = '⚔️';
+                            else if (gameName.includes('Spotify')) icon = '🎵';
+                            
+                            let detailsText = '';
+                            if (game.details) detailsText = ` — ${game.details}`;
+                            
+                            activityHtml = `<span class="game-icon">${icon}</span> ${gameName}${detailsText}`;
+                        }
+                    }
+                    
+                    if (activityHtml) {
+                        document.getElementById('discordActivity').innerHTML = activityHtml;
+                    } else {
+                        document.getElementById('discordActivity').innerHTML = '<span class="game-icon">💤</span> Ничего не играет';
+                    }
+                }
+            } catch (error) {
+                console.error('Discord API error:', error);
+                document.getElementById('discordName').innerText = 'MOLDY';
+                document.getElementById('discordUsername').innerText = '@moldy';
+                document.getElementById('discordActivity').innerHTML = '<span class="game-icon">⚠️</span> Ошибка загрузки';
+            }
+        }
+
+        // ========== КОПИРОВАНИЕ НИКА ==========
+        const copyFeedback = document.getElementById('copyFeedback');
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                copyFeedback.innerText = `✅ "${text}" скопирован!`;
+                copyFeedback.classList.add('show');
+                setTimeout(() => {
+                    copyFeedback.classList.remove('show');
+                }, 2000);
+            }).catch(() => {
+                copyFeedback.innerText = `❌ Ошибка копирования`;
+                copyFeedback.classList.add('show');
+                setTimeout(() => {
+                    copyFeedback.classList.remove('show');
+                }, 1500);
+            });
+        }
+
+        function setupCopyHandler() {
+            const nameElement = document.getElementById('discordName');
+            if (nameElement) {
+                const newNameElement = nameElement.cloneNode(true);
+                nameElement.parentNode.replaceChild(newNameElement, nameElement);
+                
+                newNameElement.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const nameToCopy = currentGlobalName || newNameElement.innerText;
+                    if (nameToCopy && nameToCopy !== 'Загрузка...') {
+                        copyToClipboard(nameToCopy);
+                    }
+                });
+                newNameElement.id = 'discordName';
+            }
+        }
+
+        // ========== АУДИО ПЛЕЕР ==========
+        const audio = document.getElementById('audioPlayer');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const timeDisplay = document.getElementById('timeDisplay');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeIcon = document.getElementById('volumeIcon');
+        const statusMsg = document.getElementById('statusMsg');
+
+        if (audio) {
+            audio.volume = 0.7;
+
+            function formatTime(seconds) {
+                if (isNaN(seconds)) return "0:00";
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }
+
+            function updateProgress() {
+                if (audio.duration && !isNaN(audio.duration)) {
+                    const percent = (audio.currentTime / audio.duration) * 100;
+                    progressFill.style.width = `${percent}%`;
+                    timeDisplay.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+                } else {
+                    timeDisplay.textContent = "0:00 / 0:00";
+                }
+            }
+
+            audio.addEventListener('loadedmetadata', () => {
+                updateProgress();
+                statusMsg.innerHTML = '🎵 Трек загружен, нажми Play';
+            });
+
+            audio.addEventListener('play', () => {
+                playPauseBtn.innerHTML = '⏸';
+                statusMsg.innerHTML = '🎵 Сейчас играет: Макс Корж — Слово пацана';
+                statusMsg.style.color = '#a0d08c';
+            });
+
+            audio.addEventListener('pause', () => {
+                playPauseBtn.innerHTML = '▶';
+            });
+
+            audio.addEventListener('ended', () => {
+                playPauseBtn.innerHTML = '▶';
+                statusMsg.innerHTML = '🔁 Трек завершён';
+            });
+
+            audio.addEventListener('timeupdate', updateProgress);
+
+            if (progressBar) {
+                progressBar.addEventListener('click', (e) => {
+                    if (audio.duration && !isNaN(audio.duration)) {
+                        const rect = progressBar.getBoundingClientRect();
+                        const percent = (e.clientX - rect.left) / rect.width;
+                        audio.currentTime = percent * audio.duration;
+                        updateProgress();
+                    }
+                });
+            }
+
+            playPauseBtn.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play().catch(() => {
+                        statusMsg.innerHTML = '🔊 Нажми Play ещё раз (браузер блокирует авто-звук)';
+                    });
+                } else {
+                    audio.pause();
+                }
+            });
+
+            stopBtn.addEventListener('click', () => {
+                audio.pause();
+                audio.currentTime = 0;
+                playPauseBtn.innerHTML = '▶';
+                updateProgress();
+                statusMsg.innerHTML = '⏹ Трек остановлен';
+            });
+
+            volumeSlider.addEventListener('input', (e) => {
+                audio.volume = e.target.value;
+                if (audio.volume === 0) volumeIcon.innerHTML = '🔇';
+                else if (audio.volume < 0.3) volumeIcon.innerHTML = '🔈';
+                else volumeIcon.innerHTML = '🔊';
+            });
+
+            volumeIcon.addEventListener('click', () => {
+                if (audio.volume > 0) {
+                    audio.volume = 0;
+                    volumeSlider.value = 0;
+                    volumeIcon.innerHTML = '🔇';
+                } else {
+                    audio.volume = 0.7;
+                    volumeSlider.value = 0.7;
+                    volumeIcon.innerHTML = '🔊';
+                }
+            });
+
+            audio.load();
+        }
+
+        // ========== ГЛОБАЛЬНЫЙ 3D TILT (основной блок + кнопка) ==========
+        const tiltCard = document.getElementById('tiltCard');
+        const floatingBtn = document.getElementById('floatingBtn');
+        const MAX_TILT = 16;
+        let globalRafId = null;
+        
+        function updateTiltForElements(clientX, clientY) {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            let normX = (clientX / windowWidth) * 2 - 1;
+            let normY = (clientY / windowHeight) * 2 - 1;
+            
+            normX = Math.min(Math.max(normX, -1), 1);
+            normY = Math.min(Math.max(normY, -1), 1);
+            
+            const rotateY = normX * MAX_TILT;
+            const rotateX = -normY * MAX_TILT;
+            const intensity = Math.sqrt(normX * normX + normY * normY);
+            const glowOpacity = 0.25 + intensity * 0.3;
+            
+            // Применяем трансформацию к основному блоку
+            if (tiltCard) {
+                tiltCard.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(5px)`;
+                tiltCard.style.boxShadow = `0 0 25px rgba(170, 110, 255, ${glowOpacity}), inset 0 0 12px rgba(170, 110, 255, ${glowOpacity * 0.6})`;
+            }
+            
+           
+        }
+        
+        function resetTilt() {
+            if (tiltCard) {
+                tiltCard.style.transform = `perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0px)`;
+                tiltCard.style.boxShadow = `0 0 20px rgba(170, 110, 255, 0.25), inset 0 0 8px rgba(170, 110, 255, 0.08)`;
+            }
+            if (floatingBtn) {
+                floatingBtn.style.transform = `perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0px)`;
+            }
+        }
+        
+        function onGlobalMouseMove(e) {
+            if (globalRafId) cancelAnimationFrame(globalRafId);
+            globalRafId = requestAnimationFrame(() => {
+                updateTiltForElements(e.clientX, e.clientY);
+            });
+        }
+        
+        function onMouseLeaveWindow(e) {
+            if (e.clientY <= 0 || e.clientX <= 0 || e.clientX >= window.innerWidth || e.clientY >= window.innerHeight) {
+                if (globalRafId) cancelAnimationFrame(globalRafId);
+                resetTilt();
+            }
+        }
+        
+        document.addEventListener('mouseleave', () => {
+            resetTilt();
+        });
+        
+        window.addEventListener('mousemove', onGlobalMouseMove);
+        window.addEventListener('mouseout', onMouseLeaveWindow);
+
+        // ========== ЗАПУСК ==========
+        fetchDiscordProfile();
+        setTimeout(setupCopyHandler, 500);
+        setInterval(() => {
+            fetchDiscordProfile();
+            setTimeout(setupCopyHandler, 100);
+        }, 5000);
+        
+        // Автовоспроизведение с fallback
+        if (autoAudio) {
+            autoAudio.play().catch(() => {
+                const msg = document.getElementById('statusMsg');
+                if (msg) msg.innerHTML = '🔊 Нажми на страницу, чтобы включить песню';
+                document.body.addEventListener('click', () => autoAudio.play(), { once: true });
+            });
+        }
+        
+        const autoAudio = document.getElementById('audioPlayer');
+    </script>
+</body>
+</html>

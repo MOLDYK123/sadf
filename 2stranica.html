@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Neon | MOLDY? — премиум эффекты</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #030308;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', system-ui, 'Arial', sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕЙНЕР С ТРЁМЯ КОЛОНКАМИ ===== */
+        .trinity-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1400px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            flex-wrap: wrap;
+        }
+
+        /* ===== ЛЕВЫЙ ЭФФЕКТНЫЙ БЛОК ===== */
+        .effect-left {
+            flex: 0.5;
+            min-width: 180px;
+            height: 500px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .neon-spiral {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #9c00ff, #ff00cc, #9c00ff, #6600ff, #9c00ff);
+            animation: spinSpiral 8s linear infinite;
+            box-shadow: 0 0 30px rgba(156, 0, 255, 0.5), 0 0 60px rgba(255, 0, 204, 0.3);
+            filter: blur(8px);
+            opacity: 0.7;
+        }
+
+        @keyframes spinSpiral {
+            100% { transform: rotate(360deg); }
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 2px solid rgba(156, 0, 255, 0.4);
+            animation: pulseRing 3s ease-out infinite;
+            box-shadow: 0 0 20px rgba(156, 0, 255, 0.3);
+        }
+
+        .pulse-ring:nth-child(2) {
+            width: 350px;
+            height: 350px;
+            animation-delay: 1s;
+            border-color: rgba(255, 0, 204, 0.3);
+        }
+
+        .pulse-ring:nth-child(3) {
+            width: 420px;
+            height: 420px;
+            animation-delay: 2s;
+            border-color: rgba(102, 0, 255, 0.2);
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.5);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ===== ПРАВЫЙ ЭФФЕКТНЫЙ БЛОК ===== */
+        .effect-right {
+            flex: 0.5;
+            min-width: 180px;
+            height: 500px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floating-particles {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #9c00ff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #9c00ff, 0 0 24px #ff00cc;
+            animation: floatParticle 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; animation-duration: 4s; }
+        .particle:nth-child(2) { top: 60%; left: 80%; animation-delay: 0.5s; animation-duration: 5s; }
+        .particle:nth-child(3) { top: 80%; left: 30%; animation-delay: 1s; animation-duration: 3.5s; }
+        .particle:nth-child(4) { top: 30%; left: 70%; animation-delay: 1.5s; animation-duration: 4.5s; }
+        .particle:nth-child(5) { top: 50%; left: 50%; animation-delay: 2s; animation-duration: 6s; width: 10px; height: 10px; }
+        .particle:nth-child(6) { top: 15%; left: 45%; animation-delay: 0.8s; animation-duration: 3.8s; }
+        .particle:nth-child(7) { top: 70%; left: 20%; animation-delay: 2.2s; animation-duration: 5.2s; }
+        .particle:nth-child(8) { top: 40%; left: 85%; animation-delay: 1.2s; animation-duration: 4.2s; }
+        .particle:nth-child(9) { top: 85%; left: 55%; animation-delay: 0.3s; animation-duration: 4.8s; }
+
+        @keyframes floatParticle {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.6;
+            }
+            25% {
+                transform: translate(20px, -30px) scale(1.5);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-15px, -50px) scale(0.8);
+                opacity: 0.3;
+            }
+            75% {
+                transform: translate(-30px, 20px) scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        .rainbow-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(156,0,255,0.15), transparent);
+            border-radius: 50%;
+            animation: rainbowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes rainbowPulse {
+            0%, 100% {
+                background: radial-gradient(circle, rgba(156,0,255,0.15), transparent);
+                transform: scale(1);
+            }
+            33% {
+                background: radial-gradient(circle, rgba(255,0,204,0.15), transparent);
+            }
+            66% {
+                background: radial-gradient(circle, rgba(102,0,255,0.15), transparent);
+            }
+        }
+
+        /* ===== ЦЕНТРАЛЬНЫЙ БЛОК (КАРТОЧКА) ===== */
+        .card {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(8, 8, 20, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 56px;
+            padding: 32px 28px 42px 28px;
+            box-shadow: 0 0 40px rgba(156, 0, 255, 0.3), 0 0 80px rgba(156, 0, 255, 0.15);
+            border: 1px solid rgba(156, 0, 255, 0.5);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            animation: cardGlow 4s ease-in-out infinite, fadeInUp 0.8s ease-out;
+            position: relative;
+            z-index: 20;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes cardGlow {
+            0%, 100% { box-shadow: 0 0 40px rgba(156, 0, 255, 0.3), 0 0 80px rgba(156, 0, 255, 0.15); border-color: rgba(156, 0, 255, 0.5); }
+            50% { box-shadow: 0 0 70px rgba(156, 0, 255, 0.5), 0 0 120px rgba(156, 0, 255, 0.25); border-color: rgba(200, 80, 255, 0.8); }
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 0 80px rgba(156, 0, 255, 0.6);
+        }
+
+        /* КНОПКА НАЗАД */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(156, 0, 255, 0.12);
+            border: 1px solid rgba(156, 0, 255, 0.4);
+            border-radius: 60px;
+            padding: 10px 26px;
+            margin-bottom: 28px;
+            color: #d9b4ff;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .back-btn:hover {
+            background: rgba(156, 0, 255, 0.35);
+            color: white;
+            box-shadow: 0 0 20px rgba(156, 0, 255, 0.5);
+            transform: translateX(-5px) scale(1.02);
+        }
+
+        /* НЕОНОВЫЙ ЗАГОЛОВОК */
+        .neon-title {
+            font-size: 38px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 10px rgba(156, 0, 255, 0.7), 0 0 20px rgba(106, 13, 173, 0.5);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            animation: textFlicker 3s infinite alternate;
+            text-align: center;
+        }
+
+        @keyframes textFlicker {
+            0% { text-shadow: 0 0 5px rgba(156, 0, 255, 0.5), 0 0 10px rgba(106, 13, 173, 0.4); }
+            100% { text-shadow: 0 0 20px rgba(156, 0, 255, 0.9), 0 0 40px rgba(156, 0, 255, 0.6); }
+        }
+
+        /* ФОТО */
+        .image-container {
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 48px;
+            padding: 20px;
+            border: 1px solid rgba(156, 0, 255, 0.5);
+            margin: 20px 0 25px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: borderPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { border-color: rgba(156, 0, 255, 0.4); box-shadow: 0 0 15px rgba(156, 0, 255, 0.15); }
+            50% { border-color: rgba(200, 80, 255, 0.8); box-shadow: 0 0 35px rgba(156, 0, 255, 0.4); }
+        }
+
+        .steam-link {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .center-image {
+            display: block;
+            max-width: 100%;
+            max-height: 45vh;
+            width: auto;
+            height: auto;
+            border-radius: 38px;
+            box-shadow: 0 0 25px rgba(156, 0, 255, 0.4);
+            transition: all 0.4s ease;
+            object-fit: contain;
+            animation: imageFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes imageFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .center-image:hover {
+            transform: scale(1.02) translateY(-4px);
+            box-shadow: 0 0 45px rgba(156, 0, 255, 0.7);
+            cursor: pointer;
+        }
+
+        /* БЕЙДЖИ (без 徽章) */
+        .badges-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0 20px 0;
+        }
+
+        .badge-mini {
+            background: rgba(156, 0, 255, 0.12);
+            border: 1px solid rgba(156, 0, 255, 0.4);
+            border-radius: 60px;
+            padding: 8px 20px;
+            color: #d9b4ff;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+            animation: badgeSlide 0.5s ease-out backwards;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-mini:nth-child(1) { animation-delay: 0.05s; }
+        .badge-mini:nth-child(2) { animation-delay: 0.1s; }
+        .badge-mini:nth-child(3) { animation-delay: 0.15s; }
+        .badge-mini:nth-child(4) { animation-delay: 0.2s; }
+        .badge-mini:nth-child(5) { animation-delay: 0.25s; }
+        .badge-mini:nth-child(6) { animation-delay: 0.3s; }
+        .badge-mini:nth-child(7) { animation-delay: 0.35s; }
+
+        @keyframes badgeSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge-mini:hover {
+            background: rgba(156, 0, 255, 0.35);
+            box-shadow: 0 0 15px rgba(156, 0, 255, 0.4);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* СТАТИСТИКА */
+        .stats-section {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 25px 0 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 100px;
+            background: rgba(156, 0, 255, 0.08);
+            border-radius: 28px;
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid rgba(156, 0, 255, 0.3);
+            transition: all 0.2s;
+            animation: fadeInUp 0.6s ease-out backwards;
+            animation-delay: 0.2s;
+        }
+
+        .stat-card:hover {
+            background: rgba(156, 0, 255, 0.15);
+            border-color: rgba(156, 0, 255, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #c07dff;
+            text-shadow: 0 0 8px rgba(156, 0, 255, 0.5);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: rgba(200, 150, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* ===== МЕНЯЮЩИЕСЯ АКТИВНОСТИ (КАРУСЕЛЬ) ===== */
+        .activity-section {
+            margin: 25px 0 15px 0;
+            text-align: center;
+        }
+
+        .activity-title {
+            color: rgba(200, 150, 255, 0.7);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .activity-carousel {
+            background: rgba(156, 0, 255, 0.08);
+            border-radius: 60px;
+            padding: 14px 20px;
+            border: 1px solid rgba(156, 0, 255, 0.3);
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            transition: all 0.3s;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { border-color: rgba(156, 0, 255, 0.3); }
+            50% { border-color: rgba(200, 80, 255, 0.6); }
+        }
+
+        .activity-icon {
+            font-size: 32px;
+            filter: drop-shadow(0 0 6px rgba(156, 0, 255, 0.6));
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .activity-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #e5bdff;
+            text-shadow: 0 0 8px rgba(156, 0, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .activity-sub {
+            font-size: 12px;
+            color: rgba(200, 150, 255, 0.6);
+        }
+
+        .fade-transition {
+            transition: all 0.5s ease;
+        }
+
+        /* тултип */
+        .steam-link {
+            position: relative;
+        }
+        
+        .steam-link::after {
+            content: "🔗 Нажми, чтобы открыть Steam профиль";
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(80, 0, 140, 0.9);
+            color: #d9b4ff;
+            font-size: 11px;
+            padding: 5px 12px;
+            border-radius: 30px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(156, 0, 255, 0.5);
+            z-index: 10;
+        }
+        
+        .steam-link:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0px);
+        }
+
+        .footer-note {
+            margin-top: 25px;
+            font-size: 10px;
+            color: rgba(180, 130, 255, 0.5);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* адаптив */
+        @media (max-width: 1100px) {
+            .effect-left, .effect-right {
+                display: none;
+            }
+            .trinity-container {
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="trinity-container">
+        <!-- ЛЕВЫЙ ЭФФЕКТНЫЙ БЛОК -->
+        <div class="effect-left">
+            <div class="neon-spiral"></div>
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+        </div>
+
+        <!-- ЦЕНТРАЛЬНЫЙ БЛОК -->
+        <div class="card">
+            <a href="index.html" class="back-btn">
+                ←  НАЗАД
+            </a>
+
+            <div class="neon-title">
+                ✦ MOLDY? ✦
+            </div>
+
+            <div class="image-container">
+                <a href="https://steamcommunity.com/profiles/76561199245234947/" 
+                   target="_blank" 
+                   class="steam-link">
+                    <img class="center-image" 
+                         src="711d5c2673be3d8b913b6e54a43061d9.jpg" 
+                         alt="Steam профиль MOLDY?"
+                         onerror="this.src='https://placehold.co/700x450/1a0a2e/9c00ff?text=Neon+Mode'">
+                </a>
+            </div>
+
+            <div class="badges-grid">
+                <span class="badge-mini">⚡ 10 уровень</span>
+                <span class="badge-mini">🎮 Dota 2</span>
+                <span class="badge-mini">💜 1 698 часов</span>
+                <span class="badge-mini">🇧🇾 Беларусь</span>
+                <span class="badge-mini">👥 97 друзей</span>
+                <span class="badge-mini">📅 с 2022</span>
+                <span class="badge-mini">🎯 21 игра</span>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-value">1 698</div>
+                    <div class="stat-label">часов в Dota 2</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">97</div>
+                    <div class="stat-label">друзей</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2022</div>
+                    <div class="stat-label">год регистрации</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">21</div>
+                    <div class="stat-label">игр в библиотеке</div>
+                </div>
+            </div>
+
+            <!-- МЕНЯЮЩИЕСЯ АКТИВНОСТИ -->
+            <div class="activity-section">
+                <div class="activity-title">★ ТЕКУЩАЯ АКТИВНОСТЬ ★</div>
+                <div class="activity-carousel" id="activityCarousel">
+                    <div class="activity-icon" id="activityIcon">🎮</div>
+                    <div>
+                        <div class="activity-text" id="activityText">Сейчас в игре</div>
+                        <div class="activity-sub" id="activitySub">Dota 2 • 1 698 часов</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-note">
+               
+            </div>
+        </div>
+
+        <!-- ПРАВЫЙ ЭФФЕКТНЫЙ БЛОК -->
+        <div class="effect-right">
+            <div class="rainbow-glow"></div>
+            <div class="floating-particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // МЕНЯЮЩИЕСЯ АКТИВНОСТИ (карусель с плавным переходом)
+        const activities = [
+            { icon: "🎮", text: "Сейчас в игре", sub: "Dota 2 • 1 698 часов" },
+            { icon: "🏆", text: "Недавнее достижение", sub: "Победа в рейтинговом матче" },
+            { icon: "🎯", text: "Любимая игра", sub: "Dota 2 • 76% времени" },
+            { icon: "⭐", text: "Уровень профиля", sub: "10 уровень • 50 XP до следующего" },
+            { icon: "👥", text: "Активность друзей", sub: "12 друзей сейчас в сети" },
+            { icon: "💬", text: "Последний отзыв", sub: "Оценка: полезный отзыв" },
+            { icon: "🎁", text: "Подарки", sub: "Получено 3 предмета за неделю" },
+            { icon: "🔥", text: "Серия побед", sub: "5 побед подряд в Dota 2" }
+        ];
+
+        let currentActivity = 0;
+        const activityIcon = document.getElementById('activityIcon');
+        const activityText = document.getElementById('activityText');
+        const activitySub = document.getElementById('activitySub');
+
+        function changeActivity() {
+            currentActivity = (currentActivity + 1) % activities.length;
+            const newActivity = activities[currentActivity];
+            
+            // Плавная смена с анимацией
+            activityIcon.style.animation = 'none';
+            activityText.style.opacity = '0';
+            activitySub.style.opacity = '0';
+            
+            setTimeout(() => {
+                activityIcon.innerText = newActivity.icon;
+                activityText.innerText = newActivity.text;
+                activitySub.innerText = newActivity.sub;
+                activityIcon.style.animation = 'iconPulse 0.5s ease-out';
+                activityText.style.opacity = '1';
+                activitySub.style.opacity = '1';
+            }, 200);
+            
+            setTimeout(() => {
+                activityIcon.style.animation = 'iconPulse 2s ease-in-out infinite';
+            }, 500);
+        }
+
+        // Меняем активность каждые 4 секунды
+        setInterval(changeActivity, 4000);
+    </script>
+</body>
+</html>
